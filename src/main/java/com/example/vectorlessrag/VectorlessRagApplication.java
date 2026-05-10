@@ -52,19 +52,6 @@ public class VectorlessRagApplication {
         return doUpload(fileBytes, fileName);
     }
 
-    // Upload a PDF by providing a local file path (easier for testing)
-    @PostMapping("/upload-by-path")
-    public ResponseEntity<Map<String, Object>> uploadByPath(@RequestBody Map<String, String> body) throws IOException {
-        String filePath = body.get("file_path");
-        File pdfFile = new File(filePath);
-        if (!pdfFile.exists()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "File not found: " + filePath));
-        }
-        byte[] fileBytes = Files.readAllBytes(pdfFile.toPath());
-        String fileName = pdfFile.getName();
-        return doUpload(fileBytes, fileName);
-    }
-
     private ResponseEntity<Map<String, Object>> doUpload(byte[] fileBytes, String fileName) {
         MultipartBodyBuilder body = new MultipartBodyBuilder();
         body.part("file", new ByteArrayResource(fileBytes) {
